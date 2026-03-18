@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mario Bros - Mainkan Sekarang!</title>
+    <style>
+        /* Mengatur dasar halaman agar penuh layar dan tidak ada margin */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Mencegah munculnya scrollbar */
+            background-color: #000; /* Warna dasar hitam jika gambar lambat dimuat */
+        }
+
+        /* Container utama yang memuat background dan mengatur posisi ke tengah */
+        .landing-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            /* Gambar Background Default: Mode Landscape / Laptop */
+            background-image: url('https://imgur.com/giQNSsR.png');
+            transition: background-image 0.5s ease-in-out;
+        }
+
+        /* Media Query: Mengubah background saat layar mode Portrait (HP) */
+        @media (orientation: portrait), (max-width: 768px) {
+            .landing-container {
+                /* Gambar Background: Mode Portrait / HP */
+                background-image: url('https://imgur.com/EnfWXxg.png');
+            }
+        }
+
+        /* Styling untuk wadah tombol agar ada efek interaktif */
+        .play-button {
+            display: inline-block;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none; /* Menghilangkan garis bawah pada link */
+            cursor: pointer;
+            z-index: 10; /* Memastikan tombol selalu di atas background */
+            animation: blinkSlow 2.5s infinite ease-in-out; /* Animasi berkedip lambat */
+        }
+
+        /* Styling gambar tombol */
+        .play-button img {
+            width: 280px; /* Ukuran ideal untuk tombol */
+            max-width: 70vw; /* Memastikan tombol tidak terlalu besar di HP kecil */
+            height: auto;
+            filter: drop-shadow(0px 8px 15px rgba(0, 0, 0, 0.6)); /* Memberikan efek bayangan agar menonjol */
+        }
+
+        /* Efek saat mouse berada di atas tombol (Hover - khusus PC) */
+        .play-button:hover {
+            transform: scale(1.1);
+            animation: none; /* Menghentikan efek berkedip saat disorot */
+            opacity: 1; /* Memastikan tombol terlihat terang sepenuhnya */
+        }
+        
+        /* Efek saat tombol diklik / disentuh */
+        .play-button:active {
+            transform: scale(0.95);
+            animation: none; /* Menghentikan efek berkedip saat disentuh */
+            opacity: 1; /* Memastikan tombol terlihat terang sepenuhnya */
+        }
+
+        /* Keyframes untuk efek berkedip lambat */
+        @keyframes blinkSlow {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; } /* Tombol memudar menjadi 30% */
+            100% { opacity: 1; }
+        }
+
+        /* Wadah untuk menumpuk tombol dan teks secara vertikal */
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px; /* Jarak antara tombol dan teks */
+            z-index: 10; /* Tetap berada di atas background */
+        }
+
+        /* Styling teks petunjuk */
+        .hint-text {
+            color: #ffffff; /* Warna teks putih */
+            font-family: 'Arial', sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            margin: 0;
+            /* Menggunakan efek outline/bayangan tebal agar teks tetap terbaca dengan jelas di background apa pun */
+            text-shadow: 2px 2px 4px #000000, 
+                         -1px -1px 2px #000000, 
+                         1px -1px 2px #000000, 
+                         -1px 1px 2px #000000, 
+                         1px 1px 2px #000000;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="landing-container">
+        <!-- Wadah konten (Tombol & Teks) -->
+        <div class="content-wrapper">
+            <!-- Tombol Link -->
+            <a href="https://noviyalpg1.github.io/coba-6/" class="play-button" aria-label="Mainkan Mario Bros">
+                <img src="https://imgur.com/6mJBhhG.png" alt="Tombol Mulai Main" />
+            </a>
+            
+            <!-- Teks Petunjuk -->
+            <p class="hint-text">Klik Tombol Start untuk Memulai Game</p>
+        </div>
+    </div>
+
+</body>
+</html>
