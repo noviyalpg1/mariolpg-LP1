@@ -103,6 +103,25 @@
                          1px 1px 2px #000000;
             letter-spacing: 1px;
         }
+
+        /* Styling teks penulis (Karya : Noviyalpg) */
+        .author-text {
+            color: #FFF200; /* Warna kuning terang yang sangat jelas */
+            font-family: 'Arial Black', 'Arial', sans-serif; /* Font yang tegas dan jelas terbaca */
+            font-size: 24px; /* Ukuran besar namun tetap proporsional */
+            font-weight: bold;
+            text-align: center;
+            margin: 0;
+            margin-top: 10px; /* Jarak dari teks di atasnya */
+            letter-spacing: 1px;
+            /* Outline hitam tebal agar teks menonjol dan kontras dari background */
+            text-shadow: 2px 2px 0px #000000, 
+                        -2px -2px 0px #000000, 
+                         2px -2px 0px #000000, 
+                        -2px 2px 0px #000000,
+                         4px 4px 6px rgba(0,0,0,0.8);
+            /* Animasi bergerak telah dihapus */
+        }
     </style>
 </head>
 <body>
@@ -111,12 +130,15 @@
         <!-- Wadah konten (Tombol & Teks) -->
         <div class="content-wrapper">
             <!-- Tombol Link -->
-            <a href="https://noviyalpg1.github.io/coba-6/" class="play-button" aria-label="Mainkan Mario Bros">
+            <a href="https://noviyalpg1.github.io/mariolpg-1/" class="play-button" aria-label="Mainkan Mario Bros">
                 <img src="https://imgur.com/6mJBhhG.png" alt="Tombol Mulai Main" />
             </a>
             
             <!-- Teks Petunjuk -->
             <p class="hint-text">Klik Tombol Start untuk Memulai Game</p>
+
+            <!-- Teks Penulis -->
+            <h2 class="author-text">Karya : Noviyalpg</h2>
         </div>
     </div>
 
